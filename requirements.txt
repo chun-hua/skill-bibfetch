@@ -1,0 +1,6 @@
+# Core dependency — required
+requests>=2.28
+
+# Optional — enables the Google Scholar fallback stage (Stage 4).
+# Omit if you only need DBLP / Crossref / Semantic Scholar.
+scholarly>=1.7

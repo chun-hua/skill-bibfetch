@@ -1,0 +1,30 @@
+{
+  "name": "bibtex-fetcher",
+  "version": "1.1.0",
+  "description": "Retrieve BibTeX citations for academic papers via a configurable DBLP → Crossref → Semantic Scholar → Google Scholar cascade. Prefers published journal/conference versions over arXiv preprints.",
+  "license": "MIT",
+  "runtime": "python>=3.11",
+  "entrypoint": "scripts/fetch_bibtex.py",
+  "command": "python scripts/fetch_bibtex.py",
+  "platforms": ["linux", "macos", "windows"],
+  "tags": ["research", "bibtex", "citation", "academic", "papers", "crossref", "dblp"],
+  "requirements": ["requests>=2.28", "scholarly>=1.7 (optional)"],
+  "env": {
+    "AI_API_KEY": "OpenAI-compatible key for --parse citation decomposition (or DEEPSEEK_API_KEY / OPENAI_API_KEY)",
+    "AI_BASE_URL": "OpenAI-compatible base URL (default: https://api.deepseek.com/v1)",
+    "AI_MODEL": "Chat model name (default: deepseek-chat)",
+    "BIBTEX_PROXY": "Proxy URL for all API calls (default: http://127.0.0.1:7897)",
+    "BIBTEX_STAGE_ORDER": "Comma-separated search order (default: dblp,crossref,semantic_scholar,google_scholar)",
+    "BIBTEX_SKIP_STAGES": "Comma-separated stages to skip",
+    "BIBTEX_SKIP_SCHOLAR": "Set to 1 to skip the slow Google Scholar stage",
+    "BIBTEX_STAGE_TIMEOUT": "Per-request timeout in seconds (default: 20)",
+    "SEMANTIC_SCHOLAR_API_KEY": "Optional — unlocks 100 req/s on Semantic Scholar",
+    "CROSSREF_MAILTO": "Optional — registers Crossref polite-pool access (50 req/s)"
+  },
+  "examples": [
+    "python scripts/fetch_bibtex.py \"Attention Is All You Need\"",
+    "python scripts/fetch_bibtex.py --parse \"Vaswani, A. et al. (2017). Attention Is All You Need. NeurIPS.\"",
+    "python scripts/fetch_bibtex.py -f papers.txt -o references.bib --skip-stages google_scholar",
+    "python scripts/fetch_bibtex.py \"Title\" --stage-order crossref,dblp --proxy http://127.0.0.1:7890"
+  ]
+}
